@@ -6,7 +6,7 @@ from app.routes import tickets
 app = FastAPI(
     title="QuerySupport API",
     description="AI-Powered Customer Support Backend",
-    version="1.0.0."
+    version="1.0.0"
 
 )
 
