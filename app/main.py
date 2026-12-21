@@ -1,14 +1,29 @@
 from fastapi import FastAPI
 from app.routes import health
 from app.routes import tickets
+from contextlib import asynccontextmanager
+from app.database.connection import client
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    await client.admin.command("ping")
+    print("MongoDB connect sucessfully")
+
+    yield
+
+    await client.close()
+    print("MongoDB connection close")
 
 app = FastAPI(
     title="QuerySupport API",
     description="AI-Powered Customer Support Backend",
     version="1.0.0"
+    lifespan=lifespan
 
 )
+
+
 
 app.include_router(health.router)
 
