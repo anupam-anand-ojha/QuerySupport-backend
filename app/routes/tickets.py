@@ -104,3 +104,28 @@ async def update_ticket(ticket_id: str, ticket: TicketUpdate):
         "message": "Ticket updated successfully",
         "ticket": updated_ticket
     }
+
+
+
+@router.delete("/{ticket_id}")
+async def delete_ticket(ticket_id: str):
+
+    if not ObjectId.is_valid(ticket_id):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid ticket ID"
+        )
+
+    result = await tickets_collection.delete_one(
+        {"_id": ObjectId(ticket_id)}
+    )
+
+    if result.deleted_count == 0:
+        raise HTTPException(
+            status_code=404,
+            detail="Ticket not found"
+        )
+
+    return {
+        "message": "Ticket deleted successfully"
+    }
