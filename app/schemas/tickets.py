@@ -15,3 +15,17 @@ class TicketCreate(BaseModel):
     ]
 
     priority: Literal["low", "medium", "high"] = "medium"
+
+
+class TicketUpdate(BaseModel):
+    status: Literal[
+        "open",
+        "in_progress",
+        "resolved"
+    ] | None = None
+
+    priority: Literal[
+        "low",
+        "medium",
+        "high"
+    ] | None = None
