@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.schemas.tickets import TicketCreate
+from app.schemas.tickets import TicketCreate, TicketUpdate
 from app.database.connection import tickets_collection
 from bson import ObjectId
 from fastapi import HTTPException
