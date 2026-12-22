@@ -141,3 +141,31 @@ async def get_tickets():
         ticket["id"] = str(ticket.pop("_id"))
 
     return tickets
+
+
+
+@router.get(
+    "/{ticket_id}",
+    response_model=TicketResponse
+)
+async def get_ticket(ticket_id: str):
+
+    if not ObjectId.is_valid(ticket_id):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid ticket ID"
+        )
+
+    ticket = await tickets_collection.find_one(
+        {"_id": ObjectId(ticket_id)}
+    )
+
+    if ticket is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Ticket not found"
+        )
+
+    ticket["id"] = str(ticket.pop("_id"))
+
+    return ticket
