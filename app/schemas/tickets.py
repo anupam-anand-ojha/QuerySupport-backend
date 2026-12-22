@@ -29,3 +29,29 @@ class TicketUpdate(BaseModel):
         "medium",
         "high"
     ] | None = None
+
+class TicketResponse(BaseModel):
+    id: str
+    customer_name: str
+    customer_email: str
+    title: str
+    description: str
+
+    category: Literal[
+        "technical",
+        "billing",
+        "account",
+        "general"
+    ]
+
+    priority: Literal[
+        "low",
+        "medium",
+        "high"
+    ]
+
+    status: Literal[
+        "open",
+        "in_progress",
+        "resolved"
+    ] = "open"
