@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.schemas.tickets import TicketCreate, TicketUpdate
+from app.schemas.tickets import TicketCreate, TicketUpdate, TicketResponse
 from app.database.connection import tickets_collection
 from bson import ObjectId
 from fastapi import HTTPException
@@ -129,3 +129,15 @@ async def delete_ticket(ticket_id: str):
     return {
         "message": "Ticket deleted successfully"
     }
+
+
+
+@router.get("/", response_model=list[TicketResponse])
+async def get_tickets():
+
+    tickets = await tickets_collection.find().to_list(length=100)
+
+    for ticket in tickets:
+        ticket["id"] = str(ticket.pop("_id"))
+
+    return tickets
