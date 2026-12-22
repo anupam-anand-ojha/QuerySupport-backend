@@ -1,6 +1,8 @@
 from fastapi import APIRouter
 from app.schemas.tickets import TicketCreate
 from app.database.connection import tickets_collection
+from bson import ObjectId
+from fastapi import HTTPException
 
 
 
@@ -33,4 +35,32 @@ async def get_tickets():
         "message": "Tickets fetched successfully",
         "total": len(tickets),
         "tickets": tickets
+    }
+
+
+
+@router.get("/{ticket_id}")
+async def get_ticket(ticket_id: str):
+
+    if not ObjectId.is_valid(ticket_id):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid ticket ID"
+        )
+
+    ticket = await tickets_collection.find_one(
+        {"_id": ObjectId(ticket_id)}
+    )
+
+    if ticket is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Ticket not found"
+        )
+
+    ticket["_id"] = str(ticket["_id"])
+
+    return {
+        "message": "Ticket fetched successfully",
+        "ticket": ticket
     }
