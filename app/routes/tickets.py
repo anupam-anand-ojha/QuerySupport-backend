@@ -64,3 +64,43 @@ async def get_ticket(ticket_id: str):
         "message": "Ticket fetched successfully",
         "ticket": ticket
     }
+
+
+@router.patch("/{ticket_id}")
+async def update_ticket(ticket_id: str, ticket: TicketUpdate):
+
+    if not ObjectId.is_valid(ticket_id):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid ticket ID"
+        )
+
+    update_data = ticket.model_dump(exclude_none=True)
+
+    if not update_data:
+        raise HTTPException(
+            status_code=400,
+            detail="No update data provided"
+        )
+
+    result = await tickets_collection.update_one(
+        {"_id": ObjectId(ticket_id)},
+        {"$set": update_data}
+    )
+
+    if result.matched_count == 0:
+        raise HTTPException(
+            status_code=404,
+            detail="Ticket not found"
+        )
+
+    updated_ticket = await tickets_collection.find_one(
+        {"_id": ObjectId(ticket_id)}
+    )
+
+    updated_ticket["_id"] = str(updated_ticket["_id"])
+
+    return {
+        "message": "Ticket updated successfully",
+        "ticket": updated_ticket
+    }
