@@ -19,3 +19,18 @@ async def create_ticket(ticket: TicketCreate):
         "ticket_id": str(result.inserted_id),
         "ticket": ticket_data
     }
+
+
+@router.get("/")
+async def get_tickets():
+
+    tickets = await tickets_collection.find().to_list(length=100)
+
+    for ticket in tickets:
+        ticket["_id"] = str(ticket["_id"])
+
+    return {
+        "message": "Tickets fetched successfully",
+        "total": len(tickets),
+        "tickets": tickets
+    }
