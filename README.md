@@ -18,6 +18,7 @@ QuerySupport is an AI-powered customer support platform designed to help busines
 - FastAPI
 - MongoDB
 
+
 ## Project Status
 
 Currently under development.
