@@ -9,8 +9,24 @@ from fastapi import HTTPException
 
 router = APIRouter(tags=["Tickets"])
 
-@router.post("/", status_code=201)
+
+@router.post(
+    "/",
+    status_code=201,
+    response_model=TicketResponse
+)
 async def create_ticket(ticket: TicketCreate):
+
+    ticket_data = ticket.model_dump()
+
+    ticket_data["status"] = "open"
+
+    result = await tickets_collection.insert_one(ticket_data)
+
+    ticket_data["id"] = str(result.inserted_id)
+
+    return ticket_data
+
 
     ticket_data = ticket.model_dump()
 
