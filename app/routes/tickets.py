@@ -6,8 +6,6 @@ from fastapi import HTTPException
 from app.services.ticket_service import create_ticket_service
 
 
-
-
 router = APIRouter(tags=["Tickets"])
 
 
