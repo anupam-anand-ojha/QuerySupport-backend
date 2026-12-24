@@ -3,6 +3,7 @@ from app.schemas.tickets import TicketCreate, TicketUpdate, TicketResponse
 from app.database.connection import tickets_collection
 from bson import ObjectId
 from fastapi import HTTPException
+from app.services.ticket_service import create_ticket_service
 
 
 
@@ -185,3 +186,11 @@ async def get_ticket(ticket_id: str):
     ticket["id"] = str(ticket.pop("_id"))
 
     return ticket
+
+
+@router.post("/", status_code=201, response_model=TicketResponse)
+async def create_ticket(ticket: TicketCreate):
+
+    ticket_data = ticket.model_dump()
+
+    return await create_ticket_service(ticket_data)
