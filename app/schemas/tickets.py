@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field
 from typing import Literal
-
+from app.services.ticket_service import create_ticket_service
  
 
 
@@ -72,5 +72,9 @@ class TicketResponse(BaseModel):
         "resolved"
     ] = "open"
 
+@router.post("/", status_code=201, response_model=TicketResponse)
+async def create_ticket(ticket: TicketCreate):
 
-    
+    ticket_data = ticket.model_dump()
+
+    return await create_ticket_service(ticket_data)
