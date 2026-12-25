@@ -4,7 +4,6 @@ from app.routes import tickets
 from contextlib import asynccontextmanager
 from app.database.connection import client
 
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await client.admin.command("ping")
