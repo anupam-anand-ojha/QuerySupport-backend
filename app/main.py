@@ -3,6 +3,7 @@ from app.routes import health
 from app.routes import tickets
 from contextlib import asynccontextmanager
 from app.database.connection import client
+from app.routes import health, tickets, ai
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -37,3 +38,5 @@ async def home():
         "message": "welcome to QuerySupport"
     }
 
+
+app.include_router(ai.router, prefix="/api/v1/ai")
