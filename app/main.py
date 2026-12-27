@@ -14,6 +14,7 @@ async def lifespan(app: FastAPI):
 
     await client.close()
     print("MongoDB connection close")
+    
 
 app = FastAPI(
     title="QuerySupport API",
