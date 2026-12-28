@@ -14,3 +14,5 @@ client = AsyncMongoClient(MONGODB_URL)
 database = client["querysupport"]
 
 tickets_collection = database["tickets"]
+
+conversations_collection = database["conversations"]
