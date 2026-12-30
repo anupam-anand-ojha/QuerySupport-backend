@@ -10,3 +10,7 @@ class ChatMessage(BaseModel):
 class ConversationCreate(BaseModel):
     customer_email: str
     message: str = Field(min_length=1, max_length=2000)
+
+
+class ConversationMessageCreate(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
