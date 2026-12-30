@@ -4,6 +4,7 @@ from app.routes import tickets
 from contextlib import asynccontextmanager
 from app.database.connection import client
 from app.routes import health, tickets, ai
+from app.routes import health, tickets, ai, conversations
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -40,3 +41,8 @@ async def home():
 
 
 app.include_router(ai.router, prefix="/api/v1/ai")
+
+app.include_router(
+    conversations.router,
+    prefix="/api/v1/conversations"
+)
