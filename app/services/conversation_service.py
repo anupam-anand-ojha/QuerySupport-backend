@@ -2,6 +2,7 @@ from app.database.connection import conversations_collection
 from bson import ObjectId
 
 
+
 async def create_conversation_service(
     customer_email: str,
     message: str
