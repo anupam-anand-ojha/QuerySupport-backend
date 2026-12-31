@@ -1,7 +1,8 @@
-from fastapi import APIRouter
+from fastapi import APIRouter,HTTPException
 
-from app.schemas.conversation import ConversationCreate
-from app.services.conversation_service import create_conversation_service
+from app.schemas.conversation import ConversationCreate,ConversationMessageCreate
+from app.services.conversation_service import create_conversation_service, add_message_service
+
 
 router = APIRouter(tags=["Conversations"])
 
@@ -16,5 +17,28 @@ async def create_conversation(data: ConversationCreate):
 
     return {
         "message": "Conversation created successfully",
+        "conversation": conversation
+    }
+
+@router.post("/{conversation_id}/messages")
+async def add_conversation_message(
+    conversation_id: str,
+    data: ConversationMessageCreate
+):
+    conversation = await add_message_service(
+        conversation_id=conversation_id,
+        message=data.message
+    )
+
+    if conversation is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Conversation not found or invalid ID"
+        )
+
+    conversation["_id"] = str(conversation["_id"])
+
+    return {
+        "message": "Message added successfully",
         "conversation": conversation
     }
