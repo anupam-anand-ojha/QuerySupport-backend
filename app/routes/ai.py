@@ -59,4 +59,3 @@ async def chat_with_ai(data: ChatRequest):
             status_code=502,
             detail="AI service is temporarily unavailable"
         )
-    
