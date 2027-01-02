@@ -15,7 +15,6 @@ QuerySupport is an AI-powered customer support platform designed to help busines
 ## Tech Stack
 
 
-
 - Python
 - FastAPI
 - MongoDB
