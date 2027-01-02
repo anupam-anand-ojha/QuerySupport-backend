@@ -52,3 +52,27 @@ async def add_message_service(
     return await conversations_collection.find_one(
         {"_id": ObjectId(conversation_id)}
     )
+
+async def add_ai_message_service(
+    conversation_id: str,
+    message: str
+):
+    if not ObjectId.is_valid(conversation_id):
+        return None
+
+    result = await conversations_collection.update_one(
+        {"_id": ObjectId(conversation_id)},
+        {
+            "$push": {
+                "messages": {
+                    "role": "assistant",
+                    "content": message
+                }
+            }
+        }
+    )
+
+    if result.matched_count == 0:
+        return None
+
+    return True
